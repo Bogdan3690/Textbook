@@ -14,11 +14,21 @@ const appState = {
   },
 };
 
-const rootReducer = (state = appState) => {
+const rootReducer = (state = appState, action) => {
+
+  switch (action.type) {
+    case "tasks/addTask":
+      return {
+        ...state,
+        tasks: [...state.tasks, actionpayload]
+      }
+  
+    default:
+      break;
+  }
     return state
 }
 
 const enhancer = devToolsEnhancer()
-
 
 export const store = createStore(rootReducer, enhancer)
