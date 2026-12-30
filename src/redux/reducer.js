@@ -1,40 +1,29 @@
+import { combineReducers } from "redux";
 import { statusFilters } from "./constants";
 
-const taskInitState = {
-  tasks: [
+const tasksInitState = [
     { id: 0, text: "Learn HTML and CSS", completed: true },
     { id: 1, text: "Get good at JavaScript", completed: true },
     { id: 2, text: "Master React", completed: false },
     { id: 3, text: "Discover Redux", completed: false },
     { id: 4, text: "Build amazing apps", completed: false },
   ]
-};
 
 const filtersInitState = {
-  filters: {
     status: statusFilters.all,
-  },
-};
+  }
 
 
-const taskReducer = (state = taskInitState, action) => {
+const tasksReducer = (state = tasksInitState, action) => {
   switch (action.type) {
     case "tasks/addTask":
-      return {
-        ...state,
-        tasks: [...state.tasks, action.payload],
-      };
-
+      return [...state, action.payload]
+      
     case "tasks/deleteTask":
-      return {
-        ...state,
-        tasks: [...state.tasks.filter((t) => t.id !== action.payload)],
-      };
-
+      return state.filter((t) => t.id !== action.payload);
+      
     case "tasks/toggleCompletedTask":
-      return {
-        ...state,
-        tasks: state.tasks.map((t) => {
+      return  state.map((t) => {
           if (t.id !== action.payload) {
             return t;
           }
@@ -42,43 +31,34 @@ const taskReducer = (state = taskInitState, action) => {
             ...t,
             completed: !t.completed,
           };
-        }),
-      };
+        });
 
     default:
-      break;
+      return state;
   }
-  return state;
 };
 
-
-const filtersReducer = (state = taskInitState, action) => {
+ const filtersReducer = (state = filtersInitState, action) => {
   switch (action.type) {
-
-    case "tasks/setStatusFilter":
+    case "filters/setStatusFilter":
       return {
-        ...state,
-        filters: {
-          ...state.filters,
+          ...state,
           status: action.payload,
-        },
       };
 
     default:
-      break;
+      return state;
   }
-  return state;
 };
 
 // export const rootReducer = (state = {}, action) => {
-//     return {
-//         tasks: tasksReducer(state.tasks, action),
-//         filters: filtersReducer(state.filters, action),
-//     }
-// }
+//   return {
+//     tasks: tasksReducer(state.tasks, action),
+//     filters: filtersReducer(state.filters, action),
+//   };
+// };
 
 export const rootReducer = combineReducers({
-    
-        tasks: tasksReducer(state.tasks, action),
-        filters: filtersReducer(state.filters, action),
-})
+  tasks: tasksReducer,
+  filters: filtersReducer,
+});
